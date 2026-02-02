@@ -1,0 +1,123 @@
+_G.AutoJump = false
+
+task.spawn(function()
+    while task.wait(0.5) do
+        if _G.AutoJump and Humanoid and Humanoid.FloorMaterial ~= Enum.Material.Air then
+            Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+        end
+    end
+end)
+
+
+
+
+
+
+-- Survive Lava for Brainrot Script
+-- Simple & Stable
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local VirtualUser = game:GetService("VirtualUser")
+
+local Player = Players.LocalPlayer
+local Character, Humanoid, HRP
+
+-- =====================
+-- CHARACTER SETUP
+-- =====================
+local function SetupCharacter(char)
+    Character = char
+    Humanoid = char:WaitForChild("Humanoid")
+    HRP = char:WaitForChild("HumanoidRootPart")
+
+    -- Anti Lava (No Damage)
+    Humanoid.HealthChanged:Connect(function()
+        if Humanoid.Health < Humanoid.MaxHealth then
+            Humanoid.Health = Humanoid.MaxHealth
+        end
+    end)
+end
+
+if Player.Character then
+    SetupCharacter(Player.Character)
+end
+Player.CharacterAdded:Connect(SetupCharacter)
+
+-- =====================
+-- ANTI AFK
+-- =====================
+Player.Idled:Connect(function()
+    VirtualUser:Button2Down(Vector2.new(0,0), workspace.CurrentCamera.CFrame)
+    task.wait(1)
+    VirtualUser:Button2Up(Vector2.new(0,0), workspace.CurrentCamera.CFrame)
+end)
+
+-- =====================
+-- AUTO JUMP (FARM)
+-- =====================
+_G.AutoJump = false
+
+task.spawn(function()
+    while task.wait(0.5) do
+        if _G.AutoJump and Humanoid and Humanoid.FloorMaterial ~= Enum.Material.Air then
+            Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+        end
+    end
+end)
+
+-- =====================
+-- WALKSPEED
+-- =====================
+_G.Speed = 30
+RunService.Heartbeat:Connect(function()
+    if Humanoid then
+        Humanoid.WalkSpeed = _G.Speed
+    end
+end)
+
+-- =====================
+-- NOTIFY
+-- =====================
+print("✅ Survive Lava for Brainrot Script Loaded")
+-- =====================
+-- UI BUTTONS
+-- =====================
+local player = game.Players.LocalPlayer
+local gui = Instance.new("ScreenGui", player.PlayerGui)
+gui.Name = "ControlUI"
+
+local function createButton(text, pos)
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(0,120,0,50)
+    btn.Position = pos
+    btn.Text = text
+    btn.BackgroundColor3 = Color3.fromRGB(40,40,40)
+    btn.TextColor3 = Color3.new(1,1,1)
+    btn.TextScaled = true
+    btn.Parent = gui
+    return btn
+end
+
+-- JUMP BUTTON
+local JumpBtn = createButton("JUMP", UDim2.new(0,20,1,-140))
+JumpBtn.MouseButton1Click:Connect(function()
+    if Humanoid then
+        Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+    end
+end)
+
+-- TURUN BUTTON
+local DownBtn = createButton("TURUN", UDim2.new(0,20,1,-80))
+DownBtn.MouseButton1Click:Connect(function()
+    if HRP then
+        HRP.Velocity = Vector3.new(HRP.Velocity.X, -50, HRP.Velocity.Z)
+    end
+end)
+
+-- AUTO JUMP TOGGLE
+local AutoBtn = createButton("AUTO JUMP: OFF", UDim2.new(0,160,1,-110))
+AutoBtn.MouseButton1Click:Connect(function()
+    _G.AutoJump = not _G.AutoJump
+    AutoBtn.Text = _G.AutoJump and "AUTO JUMP: ON" or "AUTO JUMP: OFF"
+end)
